@@ -208,7 +208,7 @@ header a {
 .contactform {
     font-size: 15px;
     font-weight: 600;
-    padding: 60px;
+    padding: 50px 30px;
     border: 5px double #6b7c72;
     border-radius: 15px;
     display: flex;
@@ -226,7 +226,7 @@ header a {
     font-weight: 300;
     padding: 10px;
     border-radius: 8px;
-    border: 1px solid var(--text-color)
+    border: none;
 }
 
 .contactform h3 {
@@ -238,11 +238,12 @@ header a {
 .contactform p {
     font-size: 12px;
     padding-bottom: 20px;
+    opacity: 0.5;
 }
 
 .contactform input:focus,
 .contactform textarea:focus {
-    outline: 2px solid var(--text-color);
+    outline: 1px solid var(--text-color);
 }
 
 label {
@@ -380,4 +381,14 @@ footer {
     h1 {
         font-size: 50px;
     }
+}
+
+.no-error-message {
+    display: none;
+}
+
+.errorMsg {
+    display: block;
+    color: red;
+    padding-top: 3px;
 }

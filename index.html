@@ -142,28 +142,29 @@
       <div id="message" class="container">
         <section id="contact">
           <h2>Contact the Chef. <span>Let's cook!</span></h2>
-          <form class="contactform">
+          <form class="contactform" novalidate>
             <h3>Send a message</h3>
             <p>Fill the form below to get in touch</p>
             <label for="name">Full Name:</label>
             <input type="text" id="name" name="name" placeholder="Your Name" required />
+            <p id="name-error"></p>
             <br />
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" placeholder="Your email Address" />
-            <br />
-            <label for="reason">Reason for Contact:</label>
-            <input type="text" id="reason" name="reason" placeholder="Why?" />
+            <input type="email" id="email" name="email" placeholder="Your email Address" required />
+            <p id="email-error"></p>
             <br />
             <label for="send-a-message">Message:</label>
             <textarea
-              placeholder="Enter your message here...?"
+              placeholder="Enter your message here...."
               cols="40"
               rows="7"
               id="send-a-message"
-              name="send-a-message">
-            </textarea>
+              name="send-a-message"
+              required></textarea>
+            <p id="message-error"></p>
             <br />
             <button type="submit">Submit</button>
+            <p id="success-message" role="status"></p>
           </form>
         </section>
       </div>
@@ -173,7 +174,7 @@
 
     <footer>
       <div id="copyright" class="container">
-        <p>&copy; 2026 <a href="#aboutme">ZHero.2x0</a></p>
+        <p>&copy; 2026 <a href="#">ZHero.2x0</a></p>
       </div>
     </footer>
     <script src="script.js" defer></script>
