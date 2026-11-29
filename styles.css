@@ -227,6 +227,8 @@ header a {
     padding: 10px;
     border-radius: 8px;
     border: none;
+    background-color: white;
+    opacity: 1 !important;
 }
 
 .contactform h3 {
@@ -235,7 +237,7 @@ header a {
     padding-bottom: 10px;
 }
 
-.contactform p {
+#fill-the-form {
     font-size: 12px;
     padding-bottom: 20px;
     opacity: 0.5;
@@ -383,12 +385,12 @@ footer {
     }
 }
 
-.no-error-message {
-    display: none;
-}
-
 .errorMsg {
-    display: block;
     color: red;
     padding-top: 3px;
+}
+
+.success-msg {
+    color: green;
+    padding: 5px 0;
 }
