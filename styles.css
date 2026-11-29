@@ -22,12 +22,17 @@ body{
     margin: 0 auto;
 }
 
-nav {
+#nav-menu {
     display: flex;
     justify-content: center;
     gap: 25px;
     margin: 40px 0;
     font-size: 20px;
+}
+
+#nav-menu button,
+#hamburger-btn {
+    display: none;
 }
 
 h1 {
@@ -50,7 +55,7 @@ header a {
     color: var(--text-color);
 }
 
-nav a:hover {
+#nav-menu a:hover {
     color: #6b7c72;
 }
 
@@ -310,6 +315,11 @@ footer {
         flex-direction: column;
     }
 
+    #profile {
+        margin: 0;
+        padding: auto;
+    }
+
     #aboutme {
         width: 100%;
     }
@@ -319,12 +329,54 @@ footer {
         gap: 50px;
     }
 
-    nav {
-        flex-wrap: wrap;
+    #nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: auto;
+        height: 100vh;
+        margin: 0;
+        background: #f1f1f1;
+        z-index: 1000;
+        flex-direction: column;
+        justify-content: flex-start;
+        width: min(70%, 300px);
+        box-sizing: border-box;
+        padding: 30px 30px;
+        transform: translateX(100%);
+        transition: 0.5s ease-out;
+    }
+
+    #nav-menu.active {
+        transform: translateX(0%);
+        transition: 0.5s ease-in;
+    }
+
+    #nav-menu button,
+    #hamburger-btn {
+        display: inline-block;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 30px;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    #nav-menu button:focus,
+    #hamburger-btn:focus {
+        outline: var(--text-color);
     }
 }
 
 @media (max-width: 500px) {
+    #profile {
+        align-items: flex-start;
+        padding: 0 20px;
+    }
+
     h1 {
         font-size: 50px;
     }
