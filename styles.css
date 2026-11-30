@@ -5,6 +5,98 @@
     --space-md: 100px 20px;
 }
 
+[data-theme="dark"] {
+    --bg-color: #1F2421;
+    --text-color: #F0F0EE;
+    --accent: #6b7c72;
+    --box-shadow: #65796B;
+
+    #aboutskills,
+    #education {
+        background-color: #34443A;
+    }
+
+    #chatapp,
+    #purrfect,
+    #oddruns {
+        background-color: #2A312C;
+        color: var(--text-color);
+    }
+
+    .chillguy {
+    border: 10px double var(--box-shadow);
+    box-shadow: 20px 20px 0 var(--box-shadow);
+    }
+
+    #chatapp,
+    #purrfect,
+    #oddruns {
+        box-shadow: 5px 5px 1px var(--box-shadow);
+    }
+
+    .kits {
+        box-shadow: 2px 2px 0 var(--box-shadow);
+    }
+
+    .contactform {
+        box-shadow: 5px 5px 1px var(--box-shadow);
+        border: 5px double var(--box-shadow);
+        color: var(--text-color);
+        background-color: #34443A;
+    }
+
+    .contactform input,
+    .contactform textarea {
+        background-color: #2A312C;
+        color: var(--text-color);
+    }
+
+    .contactform input::placeholder,
+    .contactform textarea::placeholder {
+        color: #A0AAA3;
+    }
+
+    .contactform h2 {
+        color: #AFC1B3;
+    }
+
+    .contactform h3 {
+        color: var(--text-color);
+    }
+
+    #nav-menu a:hover {
+        color: #AFC1B3;
+    }
+
+    .github:hover,
+    .contactform button:hover {
+        background-color: #65796B;
+        color: var(--text-color);
+    }
+
+    #dark-mode-toggle i:hover,
+    .nav-btn i:hover {
+        color: #AFC1B3;
+    }
+
+    #dark-mode-toggle:focus-visible,
+    .contactform input:focus,
+    .contactform textarea:focus,
+    .nav-btn:focus {
+    outline: 1px solid #AFC1B3;
+    outline-offset: 3px;
+    }
+
+    .success-msg {
+        color: #A6D9B0;
+    }
+
+    .errorMsg {
+        color: #FF9B9B;
+    }
+
+}
+
 * {
     padding: 0;
     margin: 0;
@@ -22,12 +114,33 @@ body{
     margin: 0 auto;
 }
 
-#nav-menu {
+[hidden] {
+    display: none !important;
+}
+
+.desktop-flex-nav {
     display: flex;
+    align-items: center;
     justify-content: center;
+    padding: 20px 20px 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+    background-color: var(--bg-color);
+}
+
+#menu {
+    display: flex;
     gap: 25px;
-    margin: 40px 0;
+}
+
+#nav-menu {
     font-size: 20px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .nav-btn {
@@ -52,6 +165,7 @@ h3 {
 header a {
     text-decoration: none;
     color: var(--text-color);
+    gap: 10px;
 }
 
 #nav-menu a:hover {
@@ -131,6 +245,10 @@ header a {
     padding: 5px;
 }
 
+#github-icon i {
+    color: var(--text-color) !important;
+}
+
 #projects {
     display: flex;
     flex-direction: column;
@@ -167,6 +285,7 @@ header a {
 #purrfect:hover, 
 #chatapp:hover {
     transform: translateY(-10px);
+    transition: 0.3s ease;
 }
 
 #education {
@@ -223,7 +342,7 @@ header a {
     width: 100%;
     font: inherit;
     font-size: 15px;
-    font-weight: 300;
+    font-weight: 450;
     padding: 10px;
     border-radius: 8px;
     border: none;
@@ -235,12 +354,13 @@ header a {
     font-size: 20px;
     color: var(--bg-color);
     padding-bottom: 10px;
+    opacity: 0.8;
 }
 
 #fill-the-form {
     font-size: 12px;
     padding-bottom: 20px;
-    opacity: 0.5;
+    opacity: 0.35;
 }
 
 .contactform input:focus,
@@ -259,6 +379,7 @@ label {
     border-radius: 8px;
     border: none;
     cursor: pointer;
+    font-weight: 900;
 }
 
 .contactform button:hover {
@@ -320,6 +441,8 @@ footer {
     #profile {
         margin: 0;
         padding: auto;
+        padding: 100px 20px 50px;
+        align-items: flex-start;
     }
 
     #aboutme {
@@ -331,6 +454,10 @@ footer {
         gap: 50px;
     }
 
+    .desktop-flex-nav {
+        justify-content: space-between;
+    }
+
     #nav-menu {
         position: fixed;
         top: 0;
@@ -338,15 +465,23 @@ footer {
         left: auto;
         height: 100vh;
         margin: 0;
-        background: #f1f1f1;
+        background: var(--bg-color);
         z-index: 1000;
         flex-direction: column;
         justify-content: flex-start;
-        width: min(70%, 300px);
+        width: min(40%, 300px);
         box-sizing: border-box;
         padding: 30px 30px;
         transform: translateX(100%);
         transition: 0.5s ease-out;
+        border-left: 1px solid var(--text-color);
+    }
+
+    #menu {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 0;
     }
 
     #nav-menu.active {
@@ -354,8 +489,14 @@ footer {
         transition: 0.5s ease-in;
     }
 
-    #hamburger {
-        display: flex;
+    #close-nav-menu {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    #hamburger-btn,
+    #close-nav-menu {
+        color: var(--text-color);
     }
 
     .nav-btn {
@@ -363,13 +504,13 @@ footer {
         background: transparent;
         border: none;
         cursor: pointer;
-        padding: 20px 25px;
         width: fit-content;
-        margin-left: auto;
+        padding-right: auto;
     }
     
     .nav-btn:focus {
         outline: 1px solid var(--text-color);
+        outline-offset: 3px;
     }
 }
 
@@ -393,4 +534,23 @@ footer {
 .success-msg {
     color: green;
     padding: 5px 0;
+}
+
+#dark-mode-toggle {
+    border: transparent;
+    cursor: pointer;
+    margin-right: auto !important; 
+    background-color: var(--bg-color);
+}
+
+#dark-mode-toggle i {
+    color: var(--text-color) !important;
+}
+
+#dark-mode-toggle i:hover {
+    color: #6b7c72 !important;
+}
+
+ #dark-mode-toggle:focus-visible {
+    outline: 1px solid var(--text-color);
 }

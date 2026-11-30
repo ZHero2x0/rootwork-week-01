@@ -1,5 +1,5 @@
 const navMenu = document.querySelector('#nav-menu');
-const openNavBtn = dutocument.querySelector('#hamburger-btn');
+const openNavBtn = document.querySelector('#hamburger-btn');
 const closeNavBtn = document.querySelector('#close-nav-menu');
 const contactForm = document.querySelector('.contactform');
 
@@ -14,15 +14,29 @@ const messageErrorMsg = document.querySelector('#message-error');
 
 const successMsg = document.querySelector('#success-message');
 
+const themeToggle = document.getElementById('dark-mode-toggle');
+
+const mobilenav = window.matchMedia('(max-width: 768px)');
+
+function updateNavInert() {
+  navMenu.inert = mobilenav.matches && !navMenu.classList.contains('active');
+}
+
 if (navMenu !== null && openNavBtn !== null && closeNavBtn !== null) {
+  updateNavInert();
+
+  mobilenav.addEventListener('change', updateNavInert);
+
   openNavBtn.addEventListener('click', () => {
     navMenu.classList.add('active');
+    updateNavInert();
     openNavBtn.setAttribute('aria-expanded', 'true');
     closeNavBtn.focus();
   });
 
   closeNavBtn.addEventListener('click', () => {
     navMenu.classList.remove('active');
+    updateNavInert();
     openNavBtn.setAttribute('aria-expanded', 'false');
     openNavBtn.focus();
   });
@@ -30,6 +44,7 @@ if (navMenu !== null && openNavBtn !== null && closeNavBtn !== null) {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && navMenu.classList.contains('active')) {
       navMenu.classList.remove('active');
+      updateNavInert();
       openNavBtn.setAttribute('aria-expanded', 'false');
       openNavBtn.focus();
     }
@@ -114,5 +129,19 @@ if (
     successMsg.textContent = '';
     successMsg.classList.remove('success-msg');
     successMsg.hidden = true;
+  });
+}
+
+if (themeToggle !== null) {
+  themeToggle.addEventListener('click', () => {
+    let darkMode = document.documentElement.getAttribute('data-theme');
+
+    if (darkMode === 'dark') {
+      document.documentElement.removeAttribute('data-theme');
+      themeToggle.setAttribute('aria-pressed', 'false');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggle.setAttribute('aria-pressed', 'true');
+    }
   });
 }

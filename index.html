@@ -19,33 +19,45 @@
   </head>
   <body>
     <header>
-      <div id="hamburger">
+      <div class="desktop-flex-nav">
         <button
+          aria-pressed="false"
+          aria-label="Toggle Dark Mode"
           type="button"
-          aria-label="Open navigation menu"
-          id="hamburger-btn"
-          class="nav-btn"
-          aria-expanded="false"
-          aria-controls="nav-menu">
-          <i class="fa-solid fa-bars fa-2xl" style="color: rgb(11, 11, 11)"></i>
+          id="dark-mode-toggle">
+          <i class="fa-solid fa-lightbulb fa-3x"></i>
         </button>
+
+        <div id="hamburger">
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            id="hamburger-btn"
+            class="nav-btn"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+            <i class="fa-solid fa-bars fa-3x"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" id="nav-menu">
+          <button
+            type="button"
+            aria-label="Close navigation Menu"
+            aria-controls="nav-menu"
+            id="close-nav-menu"
+            class="nav-btn">
+            <i class="fa-solid fa-xmark fa-3x"></i>
+          </button>
+
+          <div id="menu">
+            <a href="#aboutskills" rel="noopener noreferrer">About Me</a>
+            <a href="#projects" rel="noopener noreferrer">Projects</a>
+            <a href="#education" rel="noopener noreferrer">Education</a>
+            <a href="#contact" rel="noopener noreferrer">Send a Message</a>
+          </div>
+        </nav>
       </div>
-
-      <nav aria-label="Main navigation" id="nav-menu">
-        <button
-          type="button"
-          aria-label="Close navigation Menu"
-          aria-controls="nav-menu"
-          id="close-nav-menu"
-          class="nav-btn">
-          <i class="fa-solid fa-xmark fa-2xl" style="color: rgb(11, 11, 11)"></i>
-        </button>
-
-        <a href="#aboutskills">About Me</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Send a Message</a>
-      </nav>
 
       <div class="container">
         <div id="profile">
@@ -92,8 +104,8 @@
               <div class="kits">
                 <i class="fa-brands fa-git fa-float fa-5x" style="color: rgb(240, 80, 50)"></i>
               </div>
-              <div class="kits">
-                <i class="fa-brands fa-github fa-float fa-5x" style="color: rgb(36, 41, 47)"></i>
+              <div class="kits" id="github-icon">
+                <i class="fa-brands fa-github fa-float fa-5x"></i>
               </div>
               <div class="kits">
                 <i class="devicon-vscode-plain colored fa-6x"></i>
@@ -165,9 +177,9 @@
               name="email"
               placeholder="Your email Address"
               aria-describedby="email-error"
-              required 
-              autocomplete="email"/>
-            <p id="email-error" hidden</p>
+              required
+              autocomplete="email" />
+            <p id="email-error" hidden></p>
             <br />
             <label for="send-a-message">Message:</label>
             <textarea
