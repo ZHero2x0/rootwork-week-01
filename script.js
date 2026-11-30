@@ -22,31 +22,59 @@ function updateNavInert() {
   navMenu.inert = mobilenav.matches && !navMenu.classList.contains('active');
 }
 
+function closeNav(restoreFocus = false) {
+  navMenu.classList.remove('active');
+  updateNavInert();
+  openNavBtn.setAttribute('aria-expanded', 'false');
+  openNavBtn.focus();
+
+  if (restoreFocus) {
+    openNavBtn.focus();
+  }
+}
+
 if (navMenu !== null && openNavBtn !== null && closeNavBtn !== null) {
   updateNavInert();
 
   mobilenav.addEventListener('change', updateNavInert);
 
   openNavBtn.addEventListener('click', () => {
-    navMenu.classList.add('active');
-    updateNavInert();
-    openNavBtn.setAttribute('aria-expanded', 'true');
-    closeNavBtn.focus();
+    if (navMenu.classList.contains('active')) {
+      closeNav();
+    } else {
+      navMenu.classList.add('active');
+      updateNavInert();
+      openNavBtn.setAttribute('aria-expanded', 'true');
+      closeNavBtn.focus();
+    }
   });
 
   closeNavBtn.addEventListener('click', () => {
-    navMenu.classList.remove('active');
-    updateNavInert();
-    openNavBtn.setAttribute('aria-expanded', 'false');
-    openNavBtn.focus();
+    closeNav();
+  });
+
+  navMenu.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+
+    if (link !== null && mobilenav.matches) {
+      closeNav();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      mobilenav.matches &&
+      navMenu.classList.contains('active') &&
+      !navMenu.contains(e.target) &&
+      !openNavBtn.contains(e.target)
+    ) {
+      closeNav();
+    }
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && navMenu.classList.contains('active')) {
-      navMenu.classList.remove('active');
-      updateNavInert();
-      openNavBtn.setAttribute('aria-expanded', 'false');
-      openNavBtn.focus();
+      closeNav();
     }
   });
 }
