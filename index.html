@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <title>Personal Dev Profile</title>
+  </head>
+  <body>
+    <header>
+      <div class="desktop-flex-nav">
+        <button
+          aria-pressed="false"
+          aria-label="Toggle Dark Mode"
+          type="button"
+          id="dark-mode-toggle">
+          <i class="fa-solid fa-lightbulb fa-3x"></i>
+        </button>
+
+        <div id="hamburger">
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            id="hamburger-btn"
+            class="nav-btn"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+            <i class="fa-solid fa-bars fa-3x"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" id="nav-menu">
+          <button
+            type="button"
+            aria-label="Close navigation Menu"
+            aria-controls="nav-menu"
+            id="close-nav-menu"
+            class="nav-btn">
+            <i class="fa-solid fa-xmark fa-3x"></i>
+          </button>
+
+          <div id="menu">
+            <a href="#aboutskills">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Send a Message</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="container">
+        <div id="profile">
+          <div id="profilename">
+            <p>Developer | Engineer</p>
+            <h1>ZHero.2x0</h1>
+            <a
+              class="github"
+              href="https://github.com/ZHero2x0"
+              target="_blank"
+              rel="noopener noreferrer">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </div>
+
+          <img src=".\assets\Chillguy.jpg" alt="my profile picture" class="chillguy" />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="aboutskills">
+        <div id="aboutme">
+          <div class="container">
+            <h2>Who I am...</h2>
+
+            <p>
+              I am ZHero, a developer with some years of experience in building static sites and one
+              dynamic site. I aim to redefine what it means and how it feels to build and be on the
+              internet.
+            </p>
+          </div>
+        </div>
+
+        <div id="skills">
+          <div class="container">
+            <h2>What I know...</h2>
+            <div id="toolkit">
+              <div class="kits">
+                <i class="fa-brands fa-html5 fa-float fa-6x" style="color: rgb(227, 79, 38)"></i>
+              </div>
+              <div class="kits">
+                <i class="fa-brands fa-css3 fa-float fa-5x" style="color: rgb(21, 114, 182)"></i>
+              </div>
+              <div class="kits">
+                <i class="fa-brands fa-js fa-float fa-5x" style="color: rgb(247, 223, 30)"></i>
+              </div>
+              <div class="kits">
+                <i class="fa-brands fa-git fa-float fa-5x" style="color: rgb(240, 80, 50)"></i>
+              </div>
+              <div class="kits" id="github-icon">
+                <i class="fa-brands fa-github fa-float fa-5x"></i>
+              </div>
+              <div class="kits">
+                <i class="devicon-vscode-plain colored fa-6x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>What I've been up to lately...</h2>
+        <div id="simplebuilds" class="container">
+          <article class="project-article">
+            <button type="button" id="chatapp-btn" aria-label="View details for Chat App"></button>
+            <h3>Chat App</h3>
+            <p>A simple user Interface web page.</p>
+          </article>
+
+          <article class="project-article">
+            <button
+              id="purrfect-btn"
+              aria-label="View details for Purrfect Match"
+              type="button"></button>
+            <h3>Purrfect Match</h3>
+            <p>The Only Human-Feline Dating App.</p>
+          </article>
+        </div>
+
+        <article class="project-article">
+          <button id="oddruns-btn" type="button" aria-label="View details for OddRuns"></button>
+          <h3>OddRuns</h3>
+          <p>
+            A platform where users can post errands, tasks, or odd jobs and get matched with local
+            helpers.
+          </p>
+        </article>
+      </section>
+
+      <dialog id="project-dialog" aria-labelledby="dialog-heading">
+        <div id="close-dialog">
+          <button id="close-dialog-btn" type="button" aria-label="Close project dialog">
+            <i class="fa-solid fa-xmark fa-3x"></i>
+          </button>
+        </div>
+
+        <div id="heading-dialog">
+          <h2 id="dialog-heading"></h2>
+        </div>
+
+        <a href="" target="_blank" rel="noopener noreferrer" id="project-preview-dialog">
+          <img src="" alt="project preview image" id="project-preview-image" />
+        </a>
+
+        <div id="github-preview-link">
+          <a
+            href=""
+            id="project-github-link"
+            aria-label="view project github repo"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-github"></i
+          ></a>
+        </div>
+
+        <div id="project-descr">
+          <p id="project-description"></p>
+        </div>
+
+        <div id="tech-used-dialog">
+          <h3>Tech used:</h3>
+          <ul id="tech-list"></ul>
+        </div>
+      </dialog>
+
+      <section id="education">
+        <h2>Where & What I studied...</h2>
+
+        <div id="oau" class="container">
+          <img src=".\assets\oau-logo.jpg" alt="OAU Logo" class="school-logo" />
+          <div>
+            <h3>Obafemi Awolowo University</h3>
+            <p>Bachelor of Science in Microbiology</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="message" class="container">
+        <section id="contact">
+          <h2>Contact the Chef. <span>Let's cook!</span></h2>
+          <form class="contactform" novalidate>
+            <h3>Send a message</h3>
+            <p id="fill-the-form">Fill the form below to get in touch</p>
+            <label for="name">Full Name:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your Name"
+              aria-describedby="name-error"
+              autocomplete="name"
+              required />
+            <p id="name-error" hidden></p>
+            <br />
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your email Address"
+              aria-describedby="email-error"
+              required
+              autocomplete="email" />
+            <p id="email-error" hidden></p>
+            <br />
+            <label for="send-a-message">Message:</label>
+            <textarea
+              placeholder="Enter your message here...."
+              cols="40"
+              rows="7"
+              id="send-a-message"
+              name="send-a-message"
+              autocomplete="message"
+              required
+              aria-describedby="message-error"></textarea>
+            <p id="message-error" hidden></p>
+            <br />
+            <button type="submit">Submit</button>
+            <p id="success-message" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <hr />
+
+    <footer>
+      <div id="copyright" class="container">
+        <p>&copy; 2026 <a href="#">ZHero.2x0</a></p>
+      </div>
+    </footer>
+    <script src="script.js" defer></script>
+  </body>
+</html>
