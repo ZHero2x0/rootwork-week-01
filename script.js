@@ -173,3 +173,141 @@ if (themeToggle !== null) {
     }
   });
 }
+
+const chatappBtn = document.getElementById('chatapp-btn');
+const purrfectBtn = document.getElementById('purrfect-btn');
+const oddrunsBtn = document.getElementById('oddruns-btn');
+const dialogModal = document.getElementById('project-dialog');
+const closeDialogBtn = document.getElementById('close-dialog-btn');
+const dialogHeading = document.getElementById('dialog-heading');
+const dialogImageAnchor = document.getElementById('project-preview-dialog');
+const dialogImage = document.getElementById('project-preview-image');
+const dialogProjectDesc = document.getElementById('project-description');
+const dialogGithubLink = document.getElementById('project-github-link');
+const techList = document.getElementById('tech-list');
+
+closeDialogBtn.addEventListener('click', () => {
+  dialogModal.close();
+});
+
+dialogModal.addEventListener('click', (e) => {
+  const rect = dialogModal.getBoundingClientRect();
+  const clickedOutside =
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom;
+
+  if (clickedOutside) {
+    dialogModal.close();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    dialogModal.close();
+  }
+});
+
+function displayProject(key) {
+  const project = projectData[key];
+  dialogHeading.textContent = project.title;
+  dialogImageAnchor.href = project.live;
+  dialogImage.src = project.image;
+  dialogGithubLink.href = project.github;
+  dialogProjectDesc.textContent = project.description;
+  displayIcons(project.technologies);
+  dialogModal.showModal();
+}
+
+function displayIcons(technologies) {
+  techList.replaceChildren();
+
+  technologies.forEach((tech) => {
+    const listItem = document.createElement('li');
+    const icon = document.createElement('i');
+    const techName = document.createElement('p');
+
+    icon.className = tech.icon;
+    icon.setAttribute('aria-hidden', 'true');
+    techName.textContent = tech.name;
+
+    listItem.append(icon, techName);
+    techList.append(listItem);
+    listItem.classList.add('tech-listItems');
+    techName.classList.add('tech-name-size');
+  });
+}
+
+chatappBtn.addEventListener('click', () => {
+  displayProject('chatapp');
+});
+
+purrfectBtn.addEventListener('click', () => {
+  displayProject('purrfect');
+});
+
+oddrunsBtn.addEventListener('click', () => {
+  displayProject('oddruns');
+});
+
+const projectData = {
+  chatapp: {
+    title: 'Chat App',
+    description:
+      'A chat interface concept for a dog-walking service, allowing customers to discuss bookings, share photos, and choose from available walking packages.',
+    image: './assets/chat-app-preview.png',
+    technologies: [
+      {
+        name: 'HTML5',
+        icon: 'devicon-html5-plain colored',
+      },
+      {
+        name: 'CSS3',
+        icon: 'devicon-css3-plain colored',
+      },
+    ],
+    github: 'https://github.com/ZHero2x0/chat-app-CSS-illustration',
+    live: 'https://zhero2x0.github.io/chat-app-CSS-illustration/',
+  },
+  purrfect: {
+    title: 'Purrfect Match',
+    description:
+      'A playful landing page introducing a fictional dating app built around the idea of matching humans with feline companions.',
+    image: './assets/purrfect-preview.png',
+    technologies: [
+      {
+        name: 'HTML5',
+        icon: 'devicon-html5-plain colored',
+      },
+      {
+        name: 'CSS3',
+        icon: 'devicon-css3-plain colored',
+      },
+    ],
+    github: 'https://github.com/ZHero2x0/Purrfect-Match',
+    live: 'https://zhero2x0.github.io/Purrfect-Match/',
+  },
+  oddruns: {
+    title: 'OddRuns',
+    description:
+      'A task marketplace that connects people who need errands or odd jobs done with local helpers offering their skills and services.',
+    image: './assets/oddruns-preview.png',
+    technologies: [
+      {
+        name: 'HTML5',
+        icon: 'devicon-html5-plain colored',
+      },
+      {
+        name: 'CSS3',
+        icon: 'devicon-css3-plain colored',
+      },
+      {
+        name: 'JavaScript',
+        icon: 'devicon-javascript-plain colored',
+      },
+    ],
+    github: 'https://github.com/Aceaxel1/OddRuns',
+    live: 'https://oddruns.com/',
+  },
+};

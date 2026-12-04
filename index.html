@@ -51,10 +51,10 @@
           </button>
 
           <div id="menu">
-            <a href="#aboutskills" rel="noopener noreferrer">About Me</a>
-            <a href="#projects" rel="noopener noreferrer">Projects</a>
-            <a href="#education" rel="noopener noreferrer">Education</a>
-            <a href="#contact" rel="noopener noreferrer">Send a Message</a>
+            <a href="#aboutskills">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Send a Message</a>
           </div>
         </nav>
       </div>
@@ -122,33 +122,67 @@
       <section id="projects">
         <h2>What I've been up to lately...</h2>
         <div id="simplebuilds" class="container">
-          <a
-            href="https://zhero2x0.github.io/chat-app-CSS-illustration/"
-            target="_blank"
-            id="chatapp"
-            rel="noopener noreferrer"
-            ><h3>Chat App</h3>
-            <p>A simple user Interface web page.</p></a
-          >
+          <article class="project-article">
+            <button type="button" id="chatapp-btn" aria-label="View details for Chat App"></button>
+            <h3>Chat App</h3>
+            <p>A simple user Interface web page.</p>
+          </article>
 
-          <a
-            href="https://zhero2x0.github.io/Purrfect-Match"
-            target="_blank"
-            rel="noopener noreferrer"
-            id="purrfect"
-            ><h3>Purrfect Match</h3>
-            <p>The Only Human-Feline Dating App.</p></a
-          >
+          <article class="project-article">
+            <button
+              id="purrfect-btn"
+              aria-label="View details for Purrfect Match"
+              type="button"></button>
+            <h3>Purrfect Match</h3>
+            <p>The Only Human-Feline Dating App.</p>
+          </article>
         </div>
 
-        <a href="https://oddruns.com" target="_blank" rel="noopener noreferrer" id="oddruns"
-          ><h3>OddRuns</h3>
+        <article class="project-article">
+          <button id="oddruns-btn" type="button" aria-label="View details for OddRuns"></button>
+          <h3>OddRuns</h3>
           <p>
             A platform where users can post errands, tasks, or odd jobs and get matched with local
             helpers.
-          </p></a
-        >
+          </p>
+        </article>
       </section>
+
+      <dialog id="project-dialog" aria-labelledby="dialog-heading">
+        <div id="close-dialog">
+          <button id="close-dialog-btn" type="button" aria-label="Close project dialog">
+            <i class="fa-solid fa-xmark fa-3x"></i>
+          </button>
+        </div>
+
+        <div id="heading-dialog">
+          <h2 id="dialog-heading"></h2>
+        </div>
+
+        <a href="" target="_blank" rel="noopener noreferrer" id="project-preview-dialog">
+          <img src="" alt="project preview image" id="project-preview-image" />
+        </a>
+
+        <div id="github-preview-link">
+          <a
+            href=""
+            id="project-github-link"
+            aria-label="view project github repo"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-github"></i
+          ></a>
+        </div>
+
+        <div id="project-descr">
+          <p id="project-description"></p>
+        </div>
+
+        <div id="tech-used-dialog">
+          <h3>Tech used:</h3>
+          <ul id="tech-list"></ul>
+        </div>
+      </dialog>
 
       <section id="education">
         <h2>Where & What I studied...</h2>
