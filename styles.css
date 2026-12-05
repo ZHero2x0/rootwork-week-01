@@ -16,13 +16,6 @@
         background-color: #34443A;
     }
 
-    #chatapp-btn,
-    #purrfect-btn,
-    #oddruns-btn {
-        background-color: #2A312C;
-        color: var(--text-color);
-    }
-
     .chillguy {
     border: 10px double var(--box-shadow);
     box-shadow: 20px 20px 0 var(--box-shadow);
@@ -32,6 +25,7 @@
     #purrfect-btn,
     #oddruns-btn {
         box-shadow: 5px 5px 1px var(--box-shadow);
+        color: var(--text-color);
     }
 
     .kits {
@@ -95,6 +89,9 @@
         color: #FF9B9B;
     }
 
+    #project-github-link:hover {
+        color: var(--text-color) !important;
+    }
 }
 
 * {
@@ -271,6 +268,7 @@ header a {
     background-color: var(--bg-color);
     border: 5px double var(--accent);
     transition: 0.3s ease;
+    color: var(--text-color);
 }
 
 .project-article button {
@@ -306,18 +304,64 @@ header a {
     width: 1400px;
     max-width: 80%;
     max-height: 90vh;
-    overflow-y: auto;
+    height: 800px;
     border-radius: 20px;
     background: var(--bg-color);
-    padding: 30px;
     border: 5px double var(--text-color);
     box-shadow: 5px 5px 1px var(--text-color);
-    transition: 0.5s ease-in-out;
+    opacity: 0;
+    transform: scale(0.8);
+    transition:  opacity 0.5s ease, transform 0.5s ease, display 0.5s ease allow-discrete, overlay 0.5s ease allow-discrete;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.dialog-scroll-container {
+    padding: 30px;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-color) var(--bg-color);
+}
+
+#project-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+#project-dialog:open {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+}
+
+@starting-style {
+    #project-dialog:open {
+        opacity: 0;
+        transform: scale(0.8);
+    }
 }
 
 #project-dialog::backdrop {
-    background: var(--bg-color);
+    background-color: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    
+    transition: 
+    background-color 0.5s ease,
+    display 0.5s ease allow-discrete,
+    overlay 0.5s ease allow-discrete;
+}
+
+#project-dialog:open::backdrop {
     opacity: 0.95;
+    background: var(--bg-color);
+}
+
+@starting-style {
+    #project-dialog:open::backdrop {
+       background-color: transparent;
+    }
 }
 
 #close-dialog-btn {
@@ -347,14 +391,14 @@ header a {
     overflow: hidden;
     cursor: pointer;
     margin: 0 50px 25px 50px;
-    transition: 0.5s ease;
+    transition: 0.5s ease 200ms;
     border: 5px solid var(--box-shadow);
     box-shadow: 10px 10px 1px var(--accent);
     border-radius: 20px;
 }
 
 #project-preview-dialog:hover {
-    transform: translateY(-10px);
+    transform: scale(0.95);
 }
 
 #project-preview-image {
@@ -386,7 +430,7 @@ header a {
     cursor: pointer;
     width: 20%;
     font-size: 20px;
-    color: var(--bg-color) !important;
+    color: var(--bg-color);
     padding: 8px 0;
     text-decoration: none;
     display: flex;
@@ -421,6 +465,7 @@ header a {
 .tech-name-size {
     font-size: 20px;
 }
+/* Project Dialog end*/
 
 #education {
     background-color: var(--accent);
@@ -645,6 +690,10 @@ footer {
     .nav-btn:focus {
         outline: 1px solid var(--text-color);
         outline-offset: 3px;
+    }
+
+    #project-preview-dialog { 
+        margin: 0 0 30px 0;
     }
 }
 
